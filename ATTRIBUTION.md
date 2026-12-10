@@ -8,7 +8,7 @@ Everything it *installs* belongs to someone else, and this file says who.
 the two disagree, so a new source cannot land without its credit.
 
 Third-party skills are not vendored in this repository. They are fetched from upstream into
-the live skill store (`~/skills`, via `~/.agents/skills`) by
+the live skill store (`~/.agents/skills`) by
 [`install-skills.sh`](./install-skills.sh).
 
 ## Skills installed from upstream
@@ -21,7 +21,9 @@ the live skill store (`~/skills`, via `~/.agents/skills`) by
 | [browser-use/browser-use](https://github.com/browser-use/browser-use) | Gregor Zunic | MIT | `browser-use` |
 | [emilkowalski/skills](https://github.com/emilkowalski/skills) | Emil Kowalski | MIT | 15 skills — `animate`, `animate-expo`, `animation-performance`, `animation-vocabulary`, `apple-design`, `ask-sonner`, … |
 | [jakubkrehel/make-interfaces-feel-better](https://github.com/jakubkrehel/make-interfaces-feel-better) | Jakub Krehel | MIT | `make-interfaces-feel-better` |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | Matt Pocock | MIT | 37 skills — `ask-matt`, `chief-of-staff`, `claude-handoff`, `code-review`, `codebase-design`, `diagnosing-bugs`, … |
+| [makenotion/notion-cookbook](https://github.com/makenotion/notion-cookbook) | Notion Labs, Inc. | MIT | 13 skills — `notion-build-my-engineering-wiki`, `notion-create-my-team-handbook`, `notion-database-designer`, `notion-knowledge-capture`, `notion-meeting-prep`, `notion-organize-my-semester`, … |
+| [makenotion/skills](https://github.com/makenotion/skills) | Notion Labs, Inc. | MIT | `notion-cli` |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | Matt Pocock | MIT | 39 skills — `ask-matt`, `chief-of-staff`, `claude-handoff`, `code-review`, `codebase-design`, `diagnosing-bugs`, … |
 | [obra/superpowers](https://github.com/obra/superpowers) | Jesse Vincent | MIT | `using-git-worktrees`, `using-superpowers` |
 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Paul Bakaus | Apache-2.0 | `impeccable` |
 | [supabase/agent-skills](https://github.com/supabase/agent-skills) | Supabase | MIT | _nothing installable upstream_ |
@@ -48,6 +50,10 @@ the live skill store (`~/skills`, via `~/.agents/skills`) by
 **`alejandrobailo/no-use-effect`** — Enforces a strict no-direct-useEffect rule in React/React Native. A local copy existed in a previous skill store but was not tracked as a source here, so a fresh machine would not get it.
 
 **`ayghri/i-have-adhd`** — Output-style skill: action-first replies, numbered steps, no preamble or closers. The standard's `style` section inlines the rules as a fallback, so this is optional.
+
+**`makenotion/skills`** — Wraps the `ntn` CLI (a separate binary, https://ntn.dev, not managed here). Covers raw Notion API calls, reading pages as Markdown, workers and file uploads. Complements the local Notion setup for this machine's own database.
+
+**`makenotion/notion-cookbook`** — The Notion cookbook: planning, project setup, wiki/handbook creation, research and reporting, built on the Notion MCP. They assume a team-workspace vocabulary; The local Notion skills stay the contract for this machine's own data sources. `notion-setup` is the entry point the cookbook expects.
 
 
 ## What this file does not cover

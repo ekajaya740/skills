@@ -37,7 +37,7 @@ Everything it *installs* belongs to someone else, and this file says who.
 the two disagree, so a new source cannot land without its credit.
 
 Third-party skills are not vendored in this repository. They are fetched from upstream into
-the live skill store (`~/skills`, via `~/.agents/skills`) by
+the live skill store (`~/.agents/skills`) by
 [`install-skills.sh`](./install-skills.sh).
 
 """

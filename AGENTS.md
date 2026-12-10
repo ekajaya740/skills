@@ -3,18 +3,19 @@
 Instructions for agents working in this repository.
 
 This repository publishes the eleven skills of the engineering standard. The
-live skill store on this machine is `~/skills`, which `~/.agents/skills` points
-at; `~/.claude/skills` and `~/.codex/skills` hold one symlink per skill into it.
+live skill store on this machine is `~/.agents/skills`; `~/.claude/skills` and
+`~/.codex/skills` hold one symlink per skill into it.
 
-**The store is a separate clone, not a link.** `~/skills` shares this repo's
-origin and no inodes, so an edit here reaches no harness until it is
-pushed, pulled there, and linked with `python3 scripts/link_harnesses.py
---apply` — which is also the only step that makes a *new* skill visible.
+**The store is a separate directory, not a link.** Skills installed there come
+from `skills.json` via `install-skills.sh`; an edit in this repository reaches
+no harness until the skill is installed or linked with `python3
+scripts/link_harnesses.py --apply` — which is also the only step that makes a
+*new* skill visible.
 
 ## The update rule
 
-Third-party skills are **installed into `~/skills` from their upstream source,
-never vendored**. They are excluded from this repository by the `.gitignore`
+Third-party skills are **installed into `~/.agents/skills` from their upstream
+source, never vendored**. They are excluded from this repository by the `.gitignore`
 allowlist, because the copyright is someone else's and a vendored copy goes
 stale.
 

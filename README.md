@@ -4,7 +4,7 @@ My own agent skills, published for use across machines and agents.
 
 This repo holds the eleven skills of the engineering standard — the profile,
 voice, workflow, and repo skills I wrote myself. Third-party skills live in
-`~/skills`, the live skill store, and are not vendored here. The `.gitignore`
+`~/.agents/skills`, the live skill store, and are not vendored here. The `.gitignore`
 is an allowlist, so a downloaded skill can never be committed by accident.
 
 ## Published skills
@@ -32,7 +32,8 @@ Two routes, and they differ in what they touch. Neither one vendors anything.
 
 ```sh
 git clone https://github.com/ekajaya740/skills ~/skills
-ln -sfn ~/skills ~/.agents/skills        # the store every harness reads
+mkdir -p ~/.agents/skills                 # install store, separate from the repo
+for d in ~/skills/*/; do [ -f "$d/SKILL.md" ] && ln -sfn "$d" ~/.agents/skills/$(basename "$d"); done
 python3 ~/skills/scripts/link_harnesses.py --apply
 ```
 
@@ -64,7 +65,8 @@ third-party is installed by it:
 
 ```sh
 git clone https://github.com/ekajaya740/skills ~/skills &&
-ln -sfn ~/skills ~/.agents/skills &&
+mkdir -p ~/.agents/skills &&
+for d in ~/skills/*/; do [ -f "$d/SKILL.md" ] && ln -sfn "$d" ~/.agents/skills/$(basename "$d"); done &&
 python3 ~/skills/scripts/link_harnesses.py --apply
 ```
 
@@ -217,11 +219,11 @@ release by hand.
 
 - [`AGENTS.md`](./AGENTS.md) documents how to install, update and re-link the
   third-party skills, and what agents working in this repository must not do.
-- The live skill store is `~/skills`. `~/.agents/skills` points there, and
-  `~/.claude/skills` and `~/.codex/skills` hold one symlink per skill pointing
-  back into it. **The store is a separate clone of this repository**, not a link
-  to it: an edit here reaches no harness until it is pushed, pulled there, and
-  re-linked, and a skill that is new is invisible until the re-link runs.
+- The live skill store is `~/.agents/skills`. `~/.claude/skills` and
+  `~/.codex/skills` hold one symlink per skill pointing back into it. **The
+  store is separate from this repository**: installs come from `skills.json` via
+  `install-skills.sh`, so an edit here reaches no harness until the skill is
+  installed or linked.
 - `ekajaya740.github.io` consumes this repository as a git submodule at
   `.agents/skills`. Changes to a skill therefore need a submodule pointer bump
   in that repository to take effect.

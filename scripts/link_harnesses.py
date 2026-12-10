@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Link every skill in ~/.agents/skills into each agent harness.
 
-`~/.agents/skills` is the single source of truth. Claude Code reads
-`~/.claude/skills` and Codex reads `~/.codex/skills`, and neither follows the
-other's directory, so each skill needs one symlink per harness. A skill that
-exists in the source but has no link is invisible to that harness -- which is
-why a freshly installed skill does not appear until this runs.
+`~/.agents/skills` is the single source of truth. Every harness reads its own
+skills directory (Claude Code `~/.claude/skills`, Codex `~/.codex/skills`,
+Gemini `~/.gemini/skills`, OpenCode `~/.config/opencode/skills`, Copilot
+`~/.copilot/skills`, Windsurf `~/.codeium/windsurf/skills`, Cursor
+`~/.cursor/skills`, Cline `~/.cline/skills`), and none follows another's, so
+each skill needs one symlink per harness. A skill that exists in the source but
+has no link is invisible to that harness -- which is why a freshly installed
+skill does not appear until this runs.
 
     python3 scripts/link_harnesses.py --dry-run   # report only
     python3 scripts/link_harnesses.py --apply     # make the changes
@@ -83,7 +86,7 @@ def main() -> int:
         action="append",
         default=None,
         help="a harness skills directory; repeatable "
-        "(default: ~/.claude/skills and ~/.codex/skills)",
+        "(default: every known harness dir that exists; see HARNESSES)",
     )
     parser.add_argument(
         "--adopt",
@@ -93,7 +96,16 @@ def main() -> int:
     args = parser.parse_args()
     apply = args.apply
     source = args.source
-    harnesses = args.harness or [HOME / ".claude" / "skills", HOME / ".codex" / "skills"]
+    harnesses = args.harness or [
+        HOME / ".claude" / "skills",
+        HOME / ".codex" / "skills",
+        HOME / ".gemini" / "skills",
+        HOME / ".config" / "opencode" / "skills",
+        HOME / ".copilot" / "skills",
+        HOME / ".codeium" / "windsurf" / "skills",
+        HOME / ".cursor" / "skills",
+        HOME / ".cline" / "skills",
+    ]
 
     def log(msg: str = "") -> None:
         print(msg)
