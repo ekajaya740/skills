@@ -15,6 +15,7 @@ the live skill store (`~/.agents/skills`) by
 
 | Source | Author | Licence | Skills |
 | --- | --- | --- | --- |
+| [cursor/plugins](https://github.com/cursor/plugins) | Lauren Tan | MIT | `in-your-own-words` |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | Matt Pocock | MIT | 40 skills — `ask-matt`, `chief-of-staff`, `claude-handoff`, `code-review`, `codebase-design`, `diagnosing-bugs`, … |
 | [vercel-labs/skills](https://github.com/vercel-labs/skills) | Vercel, Inc. | MIT | `find-skills` |
 
@@ -26,6 +27,8 @@ the live skill store (`~/.agents/skills`) by
 | [`skills`](https://github.com/vercel-labs/skills) | Vercel, Inc. | MIT | `install-skills.sh` (`npx skills@latest add`), and `skills-install` |
 
 ## Notes
+
+**`cursor/plugins`** — One skill from the pstack plugin at pstack/skills/in-your-own-words (the installer's lock records the same file under harness/pstack/claude-code/skills/). A user-invoked (/in-your-own-words) prompt that restates the user's goals and problem; disable-model-invocation is true, so it never fires on its own. The pstack plugin manifests declare MIT and author Lauren Tan, though the repository root carries no LICENSE file. Installed locally only; never vendored or published.
 
 **`mattpocock/skills`** — The main third-party source. All 40 upstream skills are installed, including prototype (its former name collision with emilkowalski/skills is gone now that source was removed). Six local names are outdated because upstream renamed or withdrew them: diagnose -> diagnosing-bugs, to-issues -> to-tickets, to-prd -> to-spec, write-a-skill -> writing-for-agents (via writing-great-skills). caveman and zoom-out were removed outright with no successor. Update with 'npx skills@latest update -g', then re-link the harnesses. See AGENTS.md.
 

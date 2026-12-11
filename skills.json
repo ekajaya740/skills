@@ -11,6 +11,15 @@
   },
   "sources": [
     {
+      "repo": "cursor/plugins",
+      "license": "MIT",
+      "author": "Lauren Tan",
+      "skills": [
+        "in-your-own-words"
+      ],
+      "notes": "One skill from the pstack plugin at pstack/skills/in-your-own-words (the installer's lock records the same file under harness/pstack/claude-code/skills/). A user-invoked (/in-your-own-words) prompt that restates the user's goals and problem; disable-model-invocation is true, so it never fires on its own. The pstack plugin manifests declare MIT and author Lauren Tan, though the repository root carries no LICENSE file. Installed locally only; never vendored or published."
+    },
+    {
       "repo": "mattpocock/skills",
       "license": "MIT",
       "author": "Matt Pocock",
