@@ -17,12 +17,14 @@ the live skill store (`~/.agents/skills`) by
 | --- | --- | --- | --- |
 | [cursor/plugins](https://github.com/cursor/plugins) | Lauren Tan | MIT | `in-your-own-words` |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | Matt Pocock | MIT | 40 skills — `ask-matt`, `chief-of-staff`, `claude-handoff`, `code-review`, `codebase-design`, `diagnosing-bugs`, … |
+| [sybil-solutions/skill-distill](https://github.com/sybil-solutions/skill-distill) | Sybil Solutions | MIT | `skill-distill` |
 | [vercel-labs/skills](https://github.com/vercel-labs/skills) | Vercel, Inc. | MIT | `find-skills` |
 
 ## Tools these skills depend on
 
 | Tool | Author | Licence | Used by |
 | --- | --- | --- | --- |
+| [`ai-data-extraction`](https://github.com/sybil-solutions/ai-data-extraction) | Sybil Solutions | **none — all rights reserved** | manual session-corpus extraction; not a skill |
 | [`codebase-memory-mcp`](https://github.com/DeusData/codebase-memory-mcp) | DeusData | MIT | `code-discovery` — the code graph it queries, and `scripts/cbm-here.sh` |
 | [`skills`](https://github.com/vercel-labs/skills) | Vercel, Inc. | MIT | `install-skills.sh` (`npx skills@latest add`), and `skills-install` |
 
@@ -33,6 +35,8 @@ the live skill store (`~/.agents/skills`) by
 **`mattpocock/skills`** — The main third-party source. All 40 upstream skills are installed, including prototype (its former name collision with emilkowalski/skills is gone now that source was removed). Six local names are outdated because upstream renamed or withdrew them: diagnose -> diagnosing-bugs, to-issues -> to-tickets, to-prd -> to-spec, write-a-skill -> writing-for-agents (via writing-great-skills). caveman and zoom-out were removed outright with no successor. Update with 'npx skills@latest update -g', then re-link the harnesses. See AGENTS.md.
 
 **`vercel-labs/skills`** — The skills-ecosystem search skill. Installed project-scoped in this repo (~/home/.agents/skills) so omp's enableAgentsProject=false keeps it out of the prompt; use it by reading its SKILL.md, or install with -g if a global copy is wanted.
+
+**`sybil-solutions/skill-distill`** — Manual install: `npx skills add` rejects upstream's SKILL.md because the unquoted description contains 'looping: write' (invalid YAML). Installed into ~/.agents/skills from the repo's skills/skill-distill with that one description rewritten as a YAML block scalar (`>-`); no other local change. On a fresh machine: clone the repo, copy skills/skill-distill into ~/.agents/skills/, apply that fix, then link harnesses. Not added to install-skills.sh SOURCES so a fresh ./install-skills.sh does not fail on it.
 
 
 ## What this file does not cover

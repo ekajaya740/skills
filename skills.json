@@ -83,6 +83,15 @@
         "find-skills"
       ],
       "notes": "The skills-ecosystem search skill. Installed project-scoped in this repo (~/home/.agents/skills) so omp's enableAgentsProject=false keeps it out of the prompt; use it by reading its SKILL.md, or install with -g if a global copy is wanted."
+    },
+    {
+      "repo": "sybil-solutions/skill-distill",
+      "license": "MIT",
+      "author": "Sybil Solutions",
+      "skills": [
+        "skill-distill"
+      ],
+      "notes": "Manual install: `npx skills add` rejects upstream's SKILL.md because the unquoted description contains 'looping: write' (invalid YAML). Installed into ~/.agents/skills from the repo's skills/skill-distill with that one description rewritten as a YAML block scalar (`>-`); no other local change. On a fresh machine: clone the repo, copy skills/skill-distill into ~/.agents/skills/, apply that fix, then link harnesses. Not added to install-skills.sh SOURCES so a fresh ./install-skills.sh does not fail on it."
     }
   ],
   "tools": [
@@ -101,6 +110,14 @@
       "license": "MIT",
       "usedBy": "`install-skills.sh` (`npx skills@latest add`), and `skills-install`",
       "notes": "The CLI that resolves and installs every `sources` entry. It is run via npx, never vendored."
+    },
+    {
+      "name": "ai-data-extraction",
+      "url": "https://github.com/sybil-solutions/ai-data-extraction",
+      "author": "Sybil Solutions",
+      "license": "none",
+      "usedBy": "manual session-corpus extraction; not a skill",
+      "notes": "Not a skill: no SKILL.md, so `npx skills add` cannot install it and no harness loads it. No LICENSE file upstream (all rights reserved), so it stays untracked in the deny-by-default ~/skills working tree and is never published. Cloned to ~/skills/ai-data-extraction for local use; its own scripts do the work (extract_all.sh, corpus_to_skills.py)."
     }
   ]
 }
