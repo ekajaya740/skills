@@ -92,6 +92,15 @@
         "skill-distill"
       ],
       "notes": "Manual install: `npx skills add` rejects upstream's SKILL.md because the unquoted description contains 'looping: write' (invalid YAML). Installed into ~/.agents/skills from the repo's skills/skill-distill with that one description rewritten as a YAML block scalar (`>-`); no other local change. On a fresh machine: clone the repo, copy skills/skill-distill into ~/.agents/skills/, apply that fix, then link harnesses. Not added to install-skills.sh SOURCES so a fresh ./install-skills.sh does not fail on it."
+    },
+    {
+      "repo": "sybil-solutions/inference-optimisation-skill",
+      "license": "MIT",
+      "author": "Sybil Solutions",
+      "skills": [
+        "inference-optimisation"
+      ],
+      "notes": "Hill-climbs local LLM serving speed: theoretical ceiling, noise-controlled A/B against interleaved controls, ledger, long-context retrieval gate, acceptance gates. Installed globally into ~/.agents/skills with `npx skills@latest add sybil-solutions/inference-optimisation-skill -g -s inference-optimisation`, so it loads in every project including ~/models and its subdirectories. skills.sh audit flags it medium because the harness intentionally runs shell commands and a sudo memory probe."
     }
   ],
   "tools": [
