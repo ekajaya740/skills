@@ -47,7 +47,7 @@ itself, which is why the fetch is first and separate: a store one commit behind 
 "Already up to date" — a store whose `main` has no upstream and a `git pull` that printed a hint is
 the failure this line exists to avoid.
 
-**Stop when there is nothing to update.** No `~/.agents/.skill-lock.json` means no recorded
+**Stop when there is nothing to update.** No `~/.local/state/skills/.skill-lock.json` means no recorded
 third-party sources, so `--update` would be an install from scratch — say that and move on to § 1.
 A repo that pins its own set (`skills-lock.json` committed, `.agents/` ignored) was aligned against
 that pin; refreshing the store does not move it, and the pin stays unless the user asks to bump it.

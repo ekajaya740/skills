@@ -56,19 +56,8 @@ fi
 
 # repo|skill1,skill2,...   (empty skill list = nothing installable upstream)
 SOURCES=(
-  "pbakaus/impeccable|impeccable"
-  "mattpocock/skills|ask-matt,chief-of-staff,claude-handoff,code-review,codebase-design,diagnosing-bugs,domain-modeling,git-guardrails-claude-code,grill-me,grill-with-docs,grilling,handoff,implement,implement-spec,improve-codebase-architecture,loop-me,migrate-to-shoehorn,perfect-docs,pr,research,retro,scaffold-exercises,setup-matt-pocock-skills,setup-pre-commit,setup-ts-deep-modules,software-factory,tdd,teach,to-questionnaire,to-spec,to-tickets,triage,wait-what,wayfinder,wizard,writing-beats,writing-for-agents,writing-fragments,writing-shape"
-  "emilkowalski/skills|emil-design-eng,animate,animate-expo,animation-performance,review-animations,improve-animations,find-animation-opportunities,animation-vocabulary,apple-design,write-swift,pick-ui-library,prototype,mobile-native,break-ui,ask-sonner"
-  "alejandrobailo/no-use-effect|no-use-effect"
-  "obra/superpowers|using-git-worktrees,using-superpowers"
-  "vercel-labs/agent-browser|agent-browser"
+  "mattpocock/skills|ask-matt,chief-of-staff,claude-handoff,code-review,codebase-design,diagnosing-bugs,domain-modeling,git-guardrails-claude-code,grill-me,grill-with-docs,grilling,handoff,implement,implement-spec,improve-codebase-architecture,loop-me,migrate-to-shoehorn,perfect-docs,pr,prototype,research,retro,scaffold-exercises,setup-matt-pocock-skills,setup-pre-commit,setup-ts-deep-modules,software-factory,tdd,teach,to-questionnaire,to-spec,to-tickets,triage,wait-what,wayfinder,wizard,writing-beats,writing-for-agents,writing-fragments,writing-shape"
   "vercel-labs/skills|find-skills"
-  "jakubkrehel/make-interfaces-feel-better|make-interfaces-feel-better"
-  "browser-use/browser-use|browser-use"
-  "blader/humanizer|humanizer"
-  "ayghri/i-have-adhd|i-have-adhd"
-  "makenotion/skills|notion-cli"
-  "makenotion/notion-cookbook|notion-build-my-engineering-wiki,notion-create-my-team-handbook,notion-database-designer,notion-knowledge-capture,notion-meeting-prep,notion-organize-my-semester,notion-plan-marketing-campaigns,notion-planner,notion-research-documentation,notion-set-up-my-project,notion-setup,notion-spec-to-implementation,notion-weekly-project-digest"
 )
 
 run() {
@@ -160,10 +149,9 @@ preview() {
 # source already installed, which is a different and often larger set than the
 # one this script installs. Without this the prompt asks about nothing.
 preview_update() {
-  local lock="${XDG_STATE_HOME:-$HOME/.agents}/.skill-lock.json"
-  [ -f "$lock" ] || lock="$HOME/.agents/.skill-lock.json"
+  local lock="${XDG_STATE_HOME:-$HOME/.local/state}/skills/.skill-lock.json"
   if [ ! -f "$lock" ]; then
-    echo "  no lock file at ~/.agents/.skill-lock.json — nothing recorded to update"
+    echo "  no lock file at $lock — nothing recorded to update"
     return
   fi
   python3 - "$lock" <<'PY'

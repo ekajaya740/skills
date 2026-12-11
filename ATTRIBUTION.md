@@ -15,19 +15,7 @@ the live skill store (`~/.agents/skills`) by
 
 | Source | Author | Licence | Skills |
 | --- | --- | --- | --- |
-| [alejandrobailo/no-use-effect](https://github.com/alejandrobailo/no-use-effect) | Alejandro Bailo | MIT | `no-use-effect` |
-| [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | Ayoub G. | MIT | `i-have-adhd` |
-| [blader/humanizer](https://github.com/blader/humanizer) | Siqi Chen | MIT | `humanizer` |
-| [browser-use/browser-use](https://github.com/browser-use/browser-use) | Gregor Zunic | MIT | `browser-use` |
-| [emilkowalski/skills](https://github.com/emilkowalski/skills) | Emil Kowalski | MIT | 15 skills — `animate`, `animate-expo`, `animation-performance`, `animation-vocabulary`, `apple-design`, `ask-sonner`, … |
-| [jakubkrehel/make-interfaces-feel-better](https://github.com/jakubkrehel/make-interfaces-feel-better) | Jakub Krehel | MIT | `make-interfaces-feel-better` |
-| [makenotion/notion-cookbook](https://github.com/makenotion/notion-cookbook) | Notion Labs, Inc. | MIT | 13 skills — `notion-build-my-engineering-wiki`, `notion-create-my-team-handbook`, `notion-database-designer`, `notion-knowledge-capture`, `notion-meeting-prep`, `notion-organize-my-semester`, … |
-| [makenotion/skills](https://github.com/makenotion/skills) | Notion Labs, Inc. | MIT | `notion-cli` |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | Matt Pocock | MIT | 39 skills — `ask-matt`, `chief-of-staff`, `claude-handoff`, `code-review`, `codebase-design`, `diagnosing-bugs`, … |
-| [obra/superpowers](https://github.com/obra/superpowers) | Jesse Vincent | MIT | `using-git-worktrees`, `using-superpowers` |
-| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Paul Bakaus | Apache-2.0 | `impeccable` |
-| [supabase/agent-skills](https://github.com/supabase/agent-skills) | Supabase | MIT | _nothing installable upstream_ |
-| [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | Vercel Inc. | Apache-2.0 | `agent-browser` |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | Matt Pocock | MIT | 40 skills — `ask-matt`, `chief-of-staff`, `claude-handoff`, `code-review`, `codebase-design`, `diagnosing-bugs`, … |
 | [vercel-labs/skills](https://github.com/vercel-labs/skills) | Vercel, Inc. | MIT | `find-skills` |
 
 ## Tools these skills depend on
@@ -39,21 +27,9 @@ the live skill store (`~/.agents/skills`) by
 
 ## Notes
 
-**`pbakaus/impeccable`** — Upstream ships a single 'impeccable' skill that covers the notAvailableUpstream names as sub-commands, in reference/*.md. Those standalone sibling directories are leftovers from an older layout and are no longer installable by name; impeccable supersedes them.
+**`mattpocock/skills`** — The main third-party source. All 40 upstream skills are installed, including prototype (its former name collision with emilkowalski/skills is gone now that source was removed). Six local names are outdated because upstream renamed or withdrew them: diagnose -> diagnosing-bugs, to-issues -> to-tickets, to-prd -> to-spec, write-a-skill -> writing-for-agents (via writing-great-skills). caveman and zoom-out were removed outright with no successor. Update with 'npx skills@latest update -g', then re-link the harnesses. See AGENTS.md.
 
-**`mattpocock/skills`** — All upstream skills are installed except 'prototype', whose name is now owned by emilkowalski/skills (see that entry); install mattpocock's copy only if you intend to displace Emil's. Six local names are outdated because upstream renamed or withdrew them: diagnose -> diagnosing-bugs, to-issues -> to-tickets, to-prd -> to-spec, write-a-skill -> writing-for-agents (via writing-great-skills). caveman and zoom-out were removed outright with no successor; the local copies still work but will not update. Update with 'npx skills@latest update -g', then re-link the harnesses. See AGENTS.md.
-
-**`supabase/agent-skills`** — skill-creator was installed from this repo in Jan 2026 but is no longer published there; upstream now offers 'supabase' and 'supabase-postgres-best-practices'.
-
-**`emilkowalski/skills`** — All 15 listed upstream skills are installed. 'animate' and 'prototype' share their names with skills from other sources and were deliberately overwritten with Emil's versions: the local animate does not track pbakaus/impeccable (which only ever shipped it as a superseded leftover), and prototype does not track mattpocock/skills. Upstream also ships 'animation-performance': keeps web animations inside the frame budget.
-
-**`alejandrobailo/no-use-effect`** — Enforces a strict no-direct-useEffect rule in React/React Native. A local copy existed in a previous skill store but was not tracked as a source here, so a fresh machine would not get it.
-
-**`ayghri/i-have-adhd`** — Output-style skill: action-first replies, numbered steps, no preamble or closers. The standard's `style` section inlines the rules as a fallback, so this is optional.
-
-**`makenotion/skills`** — Wraps the `ntn` CLI (a separate binary, https://ntn.dev, not managed here). Covers raw Notion API calls, reading pages as Markdown, workers and file uploads. Complements the local Notion setup for this machine's own database.
-
-**`makenotion/notion-cookbook`** — The Notion cookbook: planning, project setup, wiki/handbook creation, research and reporting, built on the Notion MCP. They assume a team-workspace vocabulary; The local Notion skills stay the contract for this machine's own data sources. `notion-setup` is the entry point the cookbook expects.
+**`vercel-labs/skills`** — The skills-ecosystem search skill. Installed project-scoped in this repo (~/home/.agents/skills) so omp's enableAgentsProject=false keeps it out of the prompt; use it by reading its SKILL.md, or install with -g if a global copy is wanted.
 
 
 ## What this file does not cover

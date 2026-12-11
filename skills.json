@@ -11,33 +11,6 @@
   },
   "sources": [
     {
-      "repo": "pbakaus/impeccable",
-      "license": "Apache-2.0",
-      "author": "Paul Bakaus",
-      "skills": [
-        "impeccable"
-      ],
-      "notAvailableUpstream": [
-        "adapt",
-        "animate",
-        "audit",
-        "bolder",
-        "clarify",
-        "colorize",
-        "critique",
-        "delight",
-        "distill",
-        "layout",
-        "optimize",
-        "overdrive",
-        "polish",
-        "quieter",
-        "shape",
-        "typeset"
-      ],
-      "notes": "Upstream ships a single 'impeccable' skill that covers the notAvailableUpstream names as sub-commands, in reference/*.md. Those standalone sibling directories are leftovers from an older layout and are no longer installable by name; impeccable supersedes them."
-    },
-    {
       "repo": "mattpocock/skills",
       "license": "MIT",
       "author": "Matt Pocock",
@@ -61,6 +34,7 @@
         "migrate-to-shoehorn",
         "perfect-docs",
         "pr",
+        "prototype",
         "research",
         "retro",
         "scaffold-exercises",
@@ -90,24 +64,7 @@
         "write-a-skill",
         "zoom-out"
       ],
-      "notes": "All upstream skills are installed except 'prototype', whose name is now owned by emilkowalski/skills (see that entry); install mattpocock's copy only if you intend to displace Emil's. Six local names are outdated because upstream renamed or withdrew them: diagnose -> diagnosing-bugs, to-issues -> to-tickets, to-prd -> to-spec, write-a-skill -> writing-for-agents (via writing-great-skills). caveman and zoom-out were removed outright with no successor; the local copies still work but will not update. Update with 'npx skills@latest update -g', then re-link the harnesses. See AGENTS.md."
-    },
-    {
-      "repo": "obra/superpowers",
-      "license": "MIT",
-      "author": "Jesse Vincent",
-      "skills": [
-        "using-git-worktrees",
-        "using-superpowers"
-      ]
-    },
-    {
-      "repo": "vercel-labs/agent-browser",
-      "license": "Apache-2.0",
-      "author": "Vercel Inc.",
-      "skills": [
-        "agent-browser"
-      ]
+      "notes": "The main third-party source. All 40 upstream skills are installed, including prototype (its former name collision with emilkowalski/skills is gone now that source was removed). Six local names are outdated because upstream renamed or withdrew them: diagnose -> diagnosing-bugs, to-issues -> to-tickets, to-prd -> to-spec, write-a-skill -> writing-for-agents (via writing-great-skills). caveman and zoom-out were removed outright with no successor. Update with 'npx skills@latest update -g', then re-link the harnesses. See AGENTS.md."
     },
     {
       "repo": "vercel-labs/skills",
@@ -115,112 +72,8 @@
       "author": "Vercel, Inc.",
       "skills": [
         "find-skills"
-      ]
-    },
-    {
-      "repo": "jakubkrehel/make-interfaces-feel-better",
-      "license": "MIT",
-      "author": "Jakub Krehel",
-      "skills": [
-        "make-interfaces-feel-better"
-      ]
-    },
-    {
-      "repo": "supabase/agent-skills",
-      "license": "MIT",
-      "author": "Supabase",
-      "skills": [],
-      "notAvailableUpstream": [
-        "skill-creator"
       ],
-      "notes": "skill-creator was installed from this repo in Jan 2026 but is no longer published there; upstream now offers 'supabase' and 'supabase-postgres-best-practices'."
-    },
-    {
-      "repo": "browser-use/browser-use",
-      "license": "MIT",
-      "author": "Gregor Zunic",
-      "skills": [
-        "browser-use"
-      ]
-    },
-    {
-      "repo": "blader/humanizer",
-      "license": "MIT",
-      "author": "Siqi Chen",
-      "skills": [
-        "humanizer"
-      ]
-    },
-    {
-      "repo": "emilkowalski/skills",
-      "license": "MIT",
-      "author": "Emil Kowalski",
-      "skills": [
-        "animate",
-        "animate-expo",
-        "animation-performance",
-        "animation-vocabulary",
-        "apple-design",
-        "ask-sonner",
-        "break-ui",
-        "emil-design-eng",
-        "find-animation-opportunities",
-        "improve-animations",
-        "mobile-native",
-        "pick-ui-library",
-        "prototype",
-        "review-animations",
-        "write-swift"
-      ],
-      "notes": "All 15 listed upstream skills are installed. 'animate' and 'prototype' share their names with skills from other sources and were deliberately overwritten with Emil's versions: the local animate does not track pbakaus/impeccable (which only ever shipped it as a superseded leftover), and prototype does not track mattpocock/skills. Upstream also ships 'animation-performance': keeps web animations inside the frame budget."
-    },
-    {
-      "repo": "alejandrobailo/no-use-effect",
-      "license": "MIT",
-      "author": "Alejandro Bailo",
-      "skills": [
-        "no-use-effect"
-      ],
-      "notes": "Enforces a strict no-direct-useEffect rule in React/React Native. A local copy existed in a previous skill store but was not tracked as a source here, so a fresh machine would not get it."
-    },
-    {
-      "repo": "ayghri/i-have-adhd",
-      "license": "MIT",
-      "author": "Ayoub G.",
-      "skills": [
-        "i-have-adhd"
-      ],
-      "notes": "Output-style skill: action-first replies, numbered steps, no preamble or closers. The standard's `style` section inlines the rules as a fallback, so this is optional."
-    },
-    {
-      "repo": "makenotion/skills",
-      "license": "MIT",
-      "author": "Notion Labs, Inc.",
-      "skills": [
-        "notion-cli"
-      ],
-      "notes": "Wraps the `ntn` CLI (a separate binary, https://ntn.dev, not managed here). Covers raw Notion API calls, reading pages as Markdown, workers and file uploads. Complements the local Notion setup for this machine's own database."
-    },
-    {
-      "repo": "makenotion/notion-cookbook",
-      "license": "MIT",
-      "author": "Notion Labs, Inc.",
-      "skills": [
-        "notion-build-my-engineering-wiki",
-        "notion-create-my-team-handbook",
-        "notion-database-designer",
-        "notion-knowledge-capture",
-        "notion-meeting-prep",
-        "notion-organize-my-semester",
-        "notion-plan-marketing-campaigns",
-        "notion-planner",
-        "notion-research-documentation",
-        "notion-set-up-my-project",
-        "notion-setup",
-        "notion-spec-to-implementation",
-        "notion-weekly-project-digest"
-      ],
-      "notes": "The Notion cookbook: planning, project setup, wiki/handbook creation, research and reporting, built on the Notion MCP. They assume a team-workspace vocabulary; The local Notion skills stay the contract for this machine's own data sources. `notion-setup` is the entry point the cookbook expects."
+      "notes": "The skills-ecosystem search skill. Installed project-scoped in this repo (~/home/.agents/skills) so omp's enableAgentsProject=false keeps it out of the prompt; use it by reading its SKILL.md, or install with -g if a global copy is wanted."
     }
   ],
   "tools": [

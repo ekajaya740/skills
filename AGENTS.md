@@ -31,7 +31,7 @@ To update the installed skills:
 ./install-skills.sh --update    # shows each source, asks once, then updates
 ```
 
-This reads `~/.agents/.skill-lock.json` and rewrites the skills that changed,
+This reads `~/.local/state/skills/.skill-lock.json` (`$XDG_STATE_HOME/skills/`) and rewrites the skills that changed,
 leaving a renamed or withdrawn upstream skill in place rather than removing it.
 Neither command installs the standard's own skills — those arrive by
 `git fetch origin && git merge --ff-only origin/main` in the store.
