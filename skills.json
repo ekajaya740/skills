@@ -133,9 +133,9 @@
       "name": "ai-data-extraction",
       "url": "https://github.com/sybil-solutions/ai-data-extraction",
       "author": "Sybil Solutions",
-      "license": "none",
-      "usedBy": "manual session-corpus extraction; not a skill",
-      "notes": "Not a skill: no SKILL.md, so `npx skills add` cannot install it and no harness loads it. No LICENSE file upstream (all rights reserved), so it stays untracked in the deny-by-default ~/skills working tree and is never published. Cloned to ~/skills/ai-data-extraction for local use; its own scripts do the work (extract_all.sh, corpus_to_skills.py)."
+      "license": "MIT (declared in the README; no LICENSE file upstream)",
+      "usedBy": "`ai-data-extraction` — the published wrapper skill, whose `scripts/install-toolkit.sh` clones it to `~/.local/share/ai-data-extraction`",
+      "notes": "Not a skill upstream: no SKILL.md, so `npx skills add` finds nothing and no harness loads it directly. The toolkit extracts this machine's own Claude Code / Codex / Cursor / Gemini / OpenCode / Pi / OMP / Droid / Windsurf / Continue / Trae sessions to JSONL (`extract_all.sh`), scrubs them (`filter_privacy.py`), and generates Agent Skills from the corpus (`corpus_to_skills.py`). Fetched at run time by the wrapper, never vendored; update with `bash ~/skills/ai-data-extraction/scripts/install-toolkit.sh`, which fast-forwards the clone."
     }
   ]
 }

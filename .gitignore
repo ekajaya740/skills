@@ -1,9 +1,9 @@
 # ─────────────────────────────────────────────────────────────────────
 # Deny by default.
 #
-# This repo publishes the eleven skills of the engineering standard. The
-# live skill store is ~/skills (via ~/.agents/skills); third-party skills
-# are installed there, never vendored here.
+# This repo publishes its own skills, the engineering standard among them.
+# The live skill store is ~/skills (via ~/.agents/skills); third-party
+# skills are installed there, never vendored here.
 #
 # To publish another skill of your own, add it under "Published skills".
 # ─────────────────────────────────────────────────────────────────────
@@ -26,6 +26,7 @@
 
 # Published skills
 !/agent-rules/
+!/ai-data-extraction/
 !/code-discovery/
 !/design/
 !/project-scaffold/

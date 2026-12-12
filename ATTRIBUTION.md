@@ -26,7 +26,7 @@ the live skill store (`~/.agents/skills`) by
 
 | Tool | Author | Licence | Used by |
 | --- | --- | --- | --- |
-| [`ai-data-extraction`](https://github.com/sybil-solutions/ai-data-extraction) | Sybil Solutions | **none — all rights reserved** | manual session-corpus extraction; not a skill |
+| [`ai-data-extraction`](https://github.com/sybil-solutions/ai-data-extraction) | Sybil Solutions | MIT (declared in the README; no LICENSE file upstream) | `ai-data-extraction` — the published wrapper skill, whose `scripts/install-toolkit.sh` clones it to `~/.local/share/ai-data-extraction` |
 | [`codebase-memory-mcp`](https://github.com/DeusData/codebase-memory-mcp) | DeusData | MIT | `code-discovery` — the code graph it queries, and `scripts/cbm-here.sh` |
 | [`skills`](https://github.com/vercel-labs/skills) | Vercel, Inc. | MIT | `install-skills.sh` (`npx skills@latest add`), and `skills-install` |
 

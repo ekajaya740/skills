@@ -2,16 +2,18 @@
 
 My own agent skills, published for use across machines and agents.
 
-This repo holds the eleven skills of the engineering standard — the profile,
-voice, workflow, and repo skills I wrote myself. Third-party skills live in
-`~/.agents/skills`, the live skill store, and are not vendored here. The `.gitignore`
-is an allowlist, so a downloaded skill can never be committed by accident.
+This repo holds the skills I wrote myself — the profile, voice, workflow, and
+repo skills of the engineering standard — plus thin wrappers that fetch a tool
+rather than copy it. Third-party skills live in `~/.agents/skills`, the live
+skill store, and are not vendored here. The `.gitignore` is an allowlist, so a
+downloaded skill can never be committed by accident.
 
 ## Published skills
 
 | Skill | Version | Description |
 |-------|---------|-------------|
 | [agent-rules](./agent-rules) | 0.0.1 | Writing and maintaining the agent instruction layer — AGENTS.md tiers, one-rule-one-home ownership, resolving a rule that drifted or collided, and the issue-first/plan-first tracker gates. |
+| [ai-data-extraction](./ai-data-extraction) | 0.1.0 | Extract your own AI coding-assistant sessions (Claude Code, Codex, Cursor, Gemini, OpenCode, Pi, OMP, Droid, and more) into a JSONL corpus, scrub it, and generate skills from it. Wraps the upstream Sybil Solutions toolkit, which `scripts/install-toolkit.sh` fetches at run time instead of vendoring; covers per-tool extraction, the privacy filter, corpus-to-skills, and reading a generated skill before installing it. |
 | [code-discovery](./code-discovery) | 0.1.0 | Answer structural code questions from a persistent code graph instead of reading files — who calls this, what does it call, the shape of a module — and prove the index is current before trusting it. Covers index freshness, the grep-vs-graph cost order, per-directory project resolution, and reclaiming disk. |
 | [design](./design) | 0.0.1 | The craft bar for UI work — tokens, layout, motion, states, and the design doc that must match the code. Use when building, editing, or reviewing any interface, or when deciding whether a UI change is finished. |
 | [project-scaffold](./project-scaffold) | 0.2.1 | Scaffold a new project of any kind — pick the layout, stack defaults, and agent layer, and get to the first green run. Covers TypeScript/Node, Astro/Cloudflare, Python, monorepo, and agent-only/skill repos. |
@@ -37,7 +39,7 @@ for d in ~/skills/*/; do [ -f "$d/SKILL.md" ] && ln -sfn "$d" ~/.agents/skills/$
 python3 ~/skills/scripts/link_harnesses.py --apply
 ```
 
-That links the eleven skills into `~/.claude/skills`, `~/.codex/skills`, and any
+That links every published skill into `~/.claude/skills`, `~/.codex/skills`, and any
 other harness the script knows. A harness that is installed but has no `skills/`
 directory gets one created; a harness whose whole directory is absent is skipped,
 because that harness is not installed. Restart afterwards — skills are discovered
@@ -60,7 +62,7 @@ cd ~/skills
 ### As an agent
 
 **Route 1 — the published skills.** Paste this one command. It clones, points
-the store all harnesses read, links the eleven skills, and stops. Nothing
+the store all harnesses read, links every published skill, and stops. Nothing
 third-party is installed by it:
 
 ```sh

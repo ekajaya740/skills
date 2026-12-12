@@ -2,9 +2,9 @@
 
 Instructions for agents working in this repository.
 
-This repository publishes the eleven skills of the engineering standard. The
-live skill store on this machine is `~/.agents/skills`; `~/.claude/skills` and
-`~/.codex/skills` hold one symlink per skill into it.
+This repository publishes its own skills, the engineering standard among them.
+The live skill store on this machine is `~/.agents/skills`; `~/.claude/skills`
+and `~/.codex/skills` hold one symlink per skill into it.
 
 **The store is a separate directory, not a link.** Skills installed there come
 from `skills.json` via `install-skills.sh`; an edit in this repository reaches
