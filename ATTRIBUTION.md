@@ -15,6 +15,7 @@ the live skill store (`~/.agents/skills`) by
 
 | Source | Author | Licence | Skills |
 | --- | --- | --- | --- |
+| [browser-use/browser-use](https://github.com/browser-use/browser-use) | Gregor Zunic | MIT | `browser-use` |
 | [cursor/plugins](https://github.com/cursor/plugins) | Lauren Tan | MIT | `in-your-own-words` |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | Matt Pocock | MIT | 40 skills — `ask-matt`, `chief-of-staff`, `claude-handoff`, `code-review`, `codebase-design`, `diagnosing-bugs`, … |
 | [sybil-solutions/inference-optimisation-skill](https://github.com/sybil-solutions/inference-optimisation-skill) | Sybil Solutions | MIT | `inference-optimisation` |
@@ -40,6 +41,8 @@ the live skill store (`~/.agents/skills`) by
 **`sybil-solutions/skill-distill`** — Manual install: `npx skills add` rejects upstream's SKILL.md because the unquoted description contains 'looping: write' (invalid YAML). Installed into ~/.agents/skills from the repo's skills/skill-distill with that one description rewritten as a YAML block scalar (`>-`); no other local change. On a fresh machine: clone the repo, copy skills/skill-distill into ~/.agents/skills/, apply that fix, then link harnesses. Not added to install-skills.sh SOURCES so a fresh ./install-skills.sh does not fail on it.
 
 **`sybil-solutions/inference-optimisation-skill`** — Hill-climbs local LLM serving speed: theoretical ceiling, noise-controlled A/B against interleaved controls, ledger, long-context retrieval gate, acceptance gates. Installed globally into ~/.agents/skills with `npx skills@latest add sybil-solutions/inference-optimisation-skill -g -s inference-optimisation`, so it loads in every project including ~/models and its subdirectories. skills.sh audit flags it medium because the harness intentionally runs shell commands and a sudo memory probe.
+
+**`browser-use/browser-use`** — Official Browser Use skill: drives Chrome over raw CDP for tabs, clicks, forms, screenshots, uploads, captchas and optional cloud browsers. Requires the `browser-use` CLI (`uv tool install browser-use`, v1.0.12); local Chrome needs no key, cloud browsers do. Snyk rates the published skill CRITICAL (4 issues): it drives the user's authenticated browser and runs page scripts, so restrict it to explicit browser tasks. Domain skills stay off unless BH_DOMAIN_SKILLS=1.
 
 
 ## What this file does not cover

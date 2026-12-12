@@ -74,9 +74,10 @@ That is the whole install for the ten published skills. Prove it with
 `ls -l ~/.claude/skills | head` — you want one symlink per skill — then restart
 the harness; skills are discovered at session start.
 
-**Route 2 — the third-party skills**, 42 of them from three sources
-(`cursor/plugins`, `mattpocock/skills` and `vercel-labs/skills`), a separate
-list. Read it before you run anything, and **get the user's consent first.**
+**Route 2 — the third-party skills**, 44 of them from five sources
+(`browser-use/browser-use`, `cursor/plugins`, `mattpocock/skills`,
+`sybil-solutions/inference-optimisation-skill` and `vercel-labs/skills`), a
+separate list. Read it before you run anything, and **get the user's consent first.**
 Installing a skill is not a file copy: it is instructions the agent will
 follow, written by someone the user has not vetted, loaded by every harness on
 the machine.

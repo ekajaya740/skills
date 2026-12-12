@@ -101,6 +101,15 @@
         "inference-optimisation"
       ],
       "notes": "Hill-climbs local LLM serving speed: theoretical ceiling, noise-controlled A/B against interleaved controls, ledger, long-context retrieval gate, acceptance gates. Installed globally into ~/.agents/skills with `npx skills@latest add sybil-solutions/inference-optimisation-skill -g -s inference-optimisation`, so it loads in every project including ~/models and its subdirectories. skills.sh audit flags it medium because the harness intentionally runs shell commands and a sudo memory probe."
+    },
+    {
+      "repo": "browser-use/browser-use",
+      "license": "MIT",
+      "author": "Gregor Zunic",
+      "skills": [
+        "browser-use"
+      ],
+      "notes": "Official Browser Use skill: drives Chrome over raw CDP for tabs, clicks, forms, screenshots, uploads, captchas and optional cloud browsers. Requires the `browser-use` CLI (`uv tool install browser-use`, v1.0.12); local Chrome needs no key, cloud browsers do. Snyk rates the published skill CRITICAL (4 issues): it drives the user's authenticated browser and runs page scripts, so restrict it to explicit browser tasks. Domain skills stay off unless BH_DOMAIN_SKILLS=1."
     }
   ],
   "tools": [

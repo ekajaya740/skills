@@ -60,6 +60,7 @@ SOURCES=(
   "mattpocock/skills|ask-matt,chief-of-staff,claude-handoff,code-review,codebase-design,diagnosing-bugs,domain-modeling,git-guardrails-claude-code,grill-me,grill-with-docs,grilling,handoff,implement,implement-spec,improve-codebase-architecture,loop-me,migrate-to-shoehorn,perfect-docs,pr,prototype,research,retro,scaffold-exercises,setup-matt-pocock-skills,setup-pre-commit,setup-ts-deep-modules,software-factory,tdd,teach,to-questionnaire,to-spec,to-tickets,triage,wait-what,wayfinder,wizard,writing-beats,writing-for-agents,writing-fragments,writing-shape"
   "vercel-labs/skills|find-skills"
   "sybil-solutions/inference-optimisation-skill|inference-optimisation"
+  "browser-use/browser-use|browser-use"
 )
 
 run() {
